@@ -1,37 +1,54 @@
-# The command that runs the program. If the interpreter field is set, it will have priority and this run command will do nothing
+# === БЛОК ЗАПУСКА ПРИЛОЖЕНИЯ ===
+# Команда запуска реплики — выполнение main.py интерпретатором Python 3
 run = "python3 main.py"
 
-# The primary language of the repl. There can be others, though!
+# Основной язык проекта
 language = "python3"
+
+# Точка входа — файл, открываемый при старте реплики в редакторе
 entrypoint = "main.py"
-# A list of globs that specify which files and directories should
-# be hidden in the workspace.
+
+# === БЛОК ИНТЕРФЕЙСА ===
+# Список паттернов файлов и папок, скрытых из файлового дерева Replit
 hidden = ["venv", ".config", "**/__pycache__", "**/.mypy_cache", "**/*.pyc"]
+
+# === БЛОК ОКРУЖЕНИЯ ===
+# Модуль среды выполнения — задаёт версию Python для контейнера
 modules = ["python-3.10"]
 
-# Specifies which nix channel to use when building the environment.
+# === БЛОК СИСТЕМНЫХ ЗАВИСИМОСТЕЙ ===
 [nix]
+# Nix-канал для сборки окружения (стабильная версия 22.11)
 channel = "stable-22_11"
+# Системные пакеты: gdb — отладчик GNU для низкоуровневой отладки
 packages = ["gdb"]
 
+# === БЛОК ПЕРЕМЕННЫХ ОКРУЖЕНИЯ ===
 [env]
+# Зарезервированная секция для переменных среды (в данном паттерне не используется)
 
-# Enable unit tests. This is only supported for a few languages.
+# === БЛОК ЮНИТ-ТЕСТОВ ===
 [unitTest]
+# Язык для запуска юнит-тестов
 language = "python3"
 
-# These are the files that need to be preserved when this 
-# language template is used as the base language template
-# for Python repos imported from GitHub
+# === БЛОК ИМПОРТА ИЗ GITHUB ===
 [gitHubImport]
+# Файлы, обязательно сохраняемые при импорте Python-репозитория из GitHub
 requiredFiles = [".replit", "replit.nix", ".config", "venv"]
 
+# === БЛОК ДЕПЛОЯ ===
 [deployment]
+# Команда запуска приложения при публикации через Replit Deployments
 run = ["sh", "-c", "python3 main.py"]
 
+# === БЛОК ПРОБРОСА ПОРТОВ ===
 [[ports]]
+# Внутренний порт Flask-сервера
 localPort = 5000
+# Внешний порт для публичного доступа к реплике
 externalPort = 80
 
+# === БЛОК АГЕНТА ===
 [agent]
 expertMode = true

@@ -1,70 +1,86 @@
 <!DOCTYPE html>
 <html>
-
 <head>
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Roboflow + Replit Example</title>
 
-  <!-- Load roboflow.js, the script that will handle loading and running our computer vision model in the browser -->
+  <!-- ===== БЛОК ПОДКЛЮЧЕНИЯ ВНЕШНИХ ЗАВИСИМОСТЕЙ ===== -->
+  <!-- Загрузка библиотеки inferencejs через CDN -->
+  <!-- Обеспечивает запуск модели компьютерного зрения в браузере -->
   <script src="https://cdn.jsdelivr.net/npm/inferencejs"></script>
-  
+
+  <!-- Подключение файла стилей для оформления интерфейса -->
   <link rel="stylesheet" href="/static/styles.css" />
 
+  <!-- ===== БЛОК КОНФИГУРАЦИИ МОДЕЛИ ===== -->
   <script>
-    // Replace the key below with your Roboflow publishable key
+    // Публичный ключ для авторизации запросов к Roboflow API
     var publishable_key = "rf_l8GLzZgLQL6gZLAin1iU";
 
-    // Change these values to set your model name, version, and the
-    // confidence threshold that must be met for the model to return
-    // a prediction.
-
-    // We recommend setting a low CONFIDENCE_THRESHOLD value while testing
-    // and filtering out predictions by confidence level using the
-    //"Prediction Confidence %" filter
-
+    // Минимальный порог достоверности для передачи в воркер модели
+    // Рекомендуется низкое значение при тестировании
     const CONFIDENCE_THRESHOLD = 0.1;
+
+    // Название используемой предобученной модели
     const MODEL_NAME = "microsoft-coco";
+
+    // Версия модели Microsoft COCO
     const MODEL_VERSION = 9;
   </script>
 </head>
 
 <body>
   <main>
+
+    <!-- ===== БЛОК ИНФОРМАЦИОННОГО СОДЕРЖИМОГО ===== -->
     <h1>Roboflow + Replit Web Example 🚀</h1>
-    <p>Roboflow enables you to build and run custom computer vision models in your browser, on your device (i.e. NVIDIA
-      Jetson, Luxonis OAK, via Docker), and via API.
-    </p>
-    <p>The below example runs <a href="https://universe.roboflow.com/jacob-solawetz/microsoft-coco">Microsoft's
-        COCO</a> model to identify common objects, which is one of 50,000 open source models ready to use on <a
-        href="https://universe.roboflow.com">Roboflow Universe</a></p>
+    <p>Roboflow enables you to build and run custom computer vision models
+      in your browser, on your device (i.e. NVIDIA Jetson, Luxonis OAK,
+      via Docker), and via API.</p>
+    <p>The below example runs
+      <a href="https://universe.roboflow.com/jacob-solawetz/microsoft-coco">
+        Microsoft's COCO</a> model to identify common objects, which is
+      one of 50,000 open source models ready to use on
+      <a href="https://universe.roboflow.com">Roboflow Universe</a></p>
+    <p>Using the demo below, you can identify
+      <a href="https://universe.roboflow.com/jacob-solawetz/microsoft-coco">
+        80 different objects</a> using your webcam,
+      from people to chairs to cups.</p>
 
-    <p>Using the demo below, you can identify <a href="https://universe.roboflow.com/jacob-solawetz/microsoft-coco">80
-        different objects</a> using your webcam, from people to chairs to cups.</p>
-
+    <!-- Индикатор загрузки модели -->
     <p id="loading">Loading...</p>
 
-    <!-- The canvas below is required -->
+    <!-- ===== БЛОК ОТОБРАЖЕНИЯ ВИДЕО И РАСПОЗНАВАНИЯ ===== -->
+    <!-- Canvas для отрисовки рамок распознавания поверх видеопотока -->
     <section class="infer-widget">
       <canvas width="640" height="480" id="video_canvas"></canvas>
     </section>
 
+    <!-- ===== БЛОК УПРАВЛЕНИЯ ПАРАМЕТРАМИ ===== -->
     <section id="settings">
+      <!-- Метка и ползунок для регулировки порога Prediction Confidence -->
       <label for="confidence">Prediction Confidence %</label><br>
-      <input type="range" min="1" max="100" value="60" class="slider" id="confidence">
+      <!-- Слайдер в диапазоне 1-100, начальное значение 60 -->
+      <input type="range" min="1" max="100" value="60"
+             class="slider" id="confidence">
     </section>
 
+    <!-- ===== БЛОК НАВИГАЦИОННЫХ ССЫЛОК ===== -->
     <section class="links">
-      <a href="https://blog.roboflow.com/getting-started-with-roboflow/" class="styled-button">Build a Custom Model</a>
-      <a href="https://universe.roboflow.com" class="styled-button styled-button-turqouise">Explore 50k+
-        Models and Datasets</a>
+      <!-- Ссылка на руководство по созданию собственной модели -->
+      <a href="https://blog.roboflow.com/getting-started-with-roboflow/"
+         class="styled-button">Build a Custom Model</a>
+      <!-- Ссылка на каталог открытых моделей Roboflow Universe -->
+      <a href="https://universe.roboflow.com"
+         class="styled-button styled-button-turqouise">
+        Explore 50k+ Models and Datasets</a>
     </section>
 
-    <!-- Load our application logic -->
+    <!-- ===== БЛОК ПОДКЛЮЧЕНИЯ ЛОГИКИ ПРИЛОЖЕНИЯ ===== -->
+    <!-- Загрузка основного JS-файла с логикой работы камеры и инференса -->
     <script src="/static/script.js"></script>
+
   </main>
 </body>
-
 </html>
